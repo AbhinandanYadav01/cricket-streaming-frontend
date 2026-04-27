@@ -39,11 +39,11 @@ function mockStreamsApi() {
 export default defineConfig({
   plugins: [react(), mockStreamsApi()],
   server: {
-    port: 3000,
+    port: 5173,
     strictPort: true,
   },
   preview: {
-    port: 3000,
+    port: 5173,
     strictPort: true,
   },
 });
