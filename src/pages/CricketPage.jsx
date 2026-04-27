@@ -3,6 +3,23 @@ import { useEffect, useMemo, useState } from "react";
 import TeamIdentity from "../components/TeamIdentity";
 import { apiRequest } from "../lib/api";
 
+function parseBracketTeam(value) {
+  const raw = String(value || "").trim();
+  if (!raw) {
+    return { long: "", short: "" };
+  }
+
+  const match = raw.match(/^(.*?)\s*\[([^\]]+)\]\s*$/);
+  if (!match) {
+    return { long: raw, short: raw.split(" ").slice(0, 1).join("").slice(0, 3).toUpperCase() };
+  }
+
+  return {
+    long: match[1].trim(),
+    short: match[2].trim(),
+  };
+}
+
 function formatStartsIn(startTime) {
   const startMs = startTime ? new Date(startTime).getTime() : Number.NaN;
   if (!Number.isFinite(startMs)) return "";
@@ -43,6 +60,7 @@ function formatDateTimeLabel(startTime) {
 
 function CricketPage() {
   const [matches, setMatches] = useState([]);
+  const [liveScores, setLiveScores] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -68,7 +86,21 @@ function CricketPage() {
       }
     }
 
+    async function loadLiveScores() {
+      try {
+        const data = await apiRequest("/api/live-scores", { timeoutMs: 12000 });
+        if (!cancelled) {
+          setLiveScores(data.matches || []);
+        }
+      } catch {
+        if (!cancelled) {
+          setLiveScores([]);
+        }
+      }
+    }
+
     loadMatches();
+    loadLiveScores();
 
     return () => {
       cancelled = true;
@@ -84,6 +116,33 @@ function CricketPage() {
     [matches]
   );
 
+  const externalScoreCards = useMemo(() => {
+    if (!Array.isArray(liveScores) || liveScores.length === 0) {
+      return [];
+    }
+
+    return liveScores
+      .filter((item) => String(item.ms || "").toLowerCase() === "live")
+      .slice(0, 5)
+      .map((item) => {
+        const team1 = parseBracketTeam(item.t1);
+        const team2 = parseBracketTeam(item.t2);
+
+        return {
+          key: item.id || `${item.t1}-${item.t2}-${item.dateTimeGMT}`,
+          matchType: String(item.matchType || "").toUpperCase() || "LIVE",
+          title: `${team1.long || item.t1} vs ${team2.long || item.t2}`,
+          team1,
+          team2,
+          t1s: item.t1s || "--",
+          t2s: item.t2s || "--",
+          t1img: item.t1img || "",
+          t2img: item.t2img || "",
+          statusText: item.status || "Live coverage available.",
+        };
+      });
+  }, [liveScores]);
+
   const liveShowcase = liveMatches.slice(0, 2);
   const upcomingShowcase = upcomingMatches.slice(0, 12);
 
@@ -95,14 +154,17 @@ function CricketPage() {
         </div>
 
         <div className="scores-grid">
-          {liveMatches.map((match) => (
-            <article key={match.id || match.slug || match.title} className="score-card score-card--pro">
+          {(externalScoreCards.length ? externalScoreCards : liveMatches).map((match) => (
+            <article
+              key={match.key || match.id || match.slug || match.title}
+              className="score-card score-card--pro"
+            >
               <div className="score-card__top">
                 <div className="score-card__title">
-                  <h3>{match.series || match.match_type || "Live match"}</h3>
+                  <h3>{match.series || match.match_type || match.matchType || "Live match"}</h3>
                   <p className="score-card__subtitle">{match.title}</p>
                 </div>
-                <span className="score-card__meta">{match.match_type}</span>
+                <span className="score-card__meta">{match.match_type || match.matchType}</span>
               </div>
 
               <div className="score-card__status">
@@ -112,26 +174,40 @@ function CricketPage() {
               <div className="score-card__teams">
                 <div className="score-card__team">
                   <div className="score-card__team-name">
-                    <TeamIdentity team={match.team1} compact />
+                    <TeamIdentity
+                      team={match.team1?.long || match.team1}
+                      label={match.team1?.long || match.team1}
+                      logoSrc={match.t1img || ""}
+                      compact
+                    />
                   </div>
-                  <span className="score-card__score">{match.score || "--"}</span>
+                  <span className="score-card__score">
+                    {match.t1s || match.score || "--"}
+                  </span>
                 </div>
                 <div className="score-card__team">
                   <div className="score-card__team-name">
-                    <TeamIdentity team={match.team2} compact />
+                    <TeamIdentity
+                      team={match.team2?.long || match.team2}
+                      label={match.team2?.long || match.team2}
+                      logoSrc={match.t2img || ""}
+                      compact
+                    />
                   </div>
-                  <span className="score-card__score">{match.score2 || "--"}</span>
+                  <span className="score-card__score">
+                    {match.t2s || match.score2 || "--"}
+                  </span>
                 </div>
               </div>
 
               <p className="score-card__note">
-                {match.live_score || match.summary || "Live coverage available."}
+                {match.statusText || match.live_score || match.summary || "Live coverage available."}
               </p>
 
               <div className="score-card__bar" aria-hidden="true" />
             </article>
           ))}
-          {!loading && liveMatches.length === 0 ? (
+          {!loading && liveMatches.length === 0 && externalScoreCards.length === 0 ? (
             <p className="api-state">No live scores right now.</p>
           ) : null}
         </div>
@@ -263,4 +339,3 @@ function CricketPage() {
 }
 
 export default CricketPage;
-

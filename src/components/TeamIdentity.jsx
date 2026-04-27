@@ -160,13 +160,16 @@ function getTeamVisual(team) {
   };
 }
 
-function TeamIdentity({ team, compact = false, stacked = false }) {
+function TeamIdentity({ team, compact = false, stacked = false, logoSrc = "", label = "" }) {
   const visual = getTeamVisual(team);
   const [imageFailed, setImageFailed] = useState(false);
 
   useEffect(() => {
     setImageFailed(false);
-  }, [team]);
+  }, [team, logoSrc]);
+
+  const resolvedLabel = String(label || "").trim() || visual.label;
+  const resolvedLogoSrc = String(logoSrc || "").trim() || ("src" in visual ? visual.src : "");
 
   return (
     <span
@@ -180,11 +183,11 @@ function TeamIdentity({ team, compact = false, stacked = false }) {
     >
       {"component" in visual ? (
         <visual.component />
-      ) : "src" in visual && !imageFailed ? (
+      ) : resolvedLogoSrc && !imageFailed ? (
         <img
           className="team-identity__flag"
-          src={visual.src}
-          alt={`${visual.label} logo`}
+          src={resolvedLogoSrc}
+          alt={`${resolvedLabel} logo`}
           loading="lazy"
           onError={() => setImageFailed(true)}
         />
@@ -193,7 +196,7 @@ function TeamIdentity({ team, compact = false, stacked = false }) {
           {visual.short}
         </span>
       )}
-      <span className="team-identity__name">{visual.label}</span>
+      <span className="team-identity__name">{resolvedLabel}</span>
     </span>
   );
 }
