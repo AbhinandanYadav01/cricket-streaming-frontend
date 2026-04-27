@@ -8,10 +8,10 @@
   --blue: #1eb2ff;
   --orange: #ff7a1a;
   --red: #ff4141;
-  --brand-primary: #3db8f5;
-  --brand-primary-deep: #1d5f9d;
-  --brand-accent: #f6c44b;
-  --brand-accent-deep: #f19a21;
+  --brand-primary: #1eb2ff;
+  --brand-primary-deep: #0860bf;
+  --brand-accent: #ffb11b;
+  --brand-accent-deep: #ff7a1a;
   --shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
   font-family: "Trebuchet MS", "Segoe UI", sans-serif;
   color: var(--text);
@@ -100,7 +100,7 @@ select {
   width: 56px;
   height: 40px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #1eb2ff, #ffb11b);
+  background: linear-gradient(135deg, var(--brand-primary), var(--brand-accent));
   color: #0d1420;
   font-weight: 800;
 }
@@ -166,7 +166,7 @@ select {
   bottom: -9px;
   height: 3px;
   border-radius: 999px;
-  background: linear-gradient(90deg, rgba(30, 178, 255, 0.95), rgba(255, 177, 27, 0.95));
+  background: linear-gradient(90deg, var(--brand-primary), var(--brand-accent));
   box-shadow: 0 0 16px rgba(30, 178, 255, 0.25);
 }
 
@@ -186,7 +186,7 @@ select {
   padding: 0 16px;
   border-radius: 8px;
   border: 0;
-  background: linear-gradient(135deg, #f57f2a, #ffb16b);
+  background: linear-gradient(135deg, var(--brand-accent-deep), var(--brand-accent));
   color: #ffffff;
   cursor: pointer;
 }
@@ -197,7 +197,7 @@ select {
 }
 
 .header-button--app {
-  background: linear-gradient(135deg, #23a7ff, #6f59ff);
+  background: linear-gradient(135deg, var(--brand-primary-deep), var(--brand-primary));
 }
 
 .header-button--ghost {
@@ -358,7 +358,7 @@ select {
   margin-top: 8px;
   border: 0;
   border-radius: 16px;
-  background: linear-gradient(135deg, #23a7ff, #6f59ff);
+  background: linear-gradient(135deg, var(--brand-primary-deep), var(--brand-primary));
   color: #ffffff;
   font-weight: 700;
   cursor: pointer;
@@ -642,7 +642,7 @@ select {
 }
 
 .api-match-card__versus {
-  color: #f6c44b;
+  color: var(--brand-accent);
   text-transform: uppercase;
   font-weight: 700;
 }
@@ -783,7 +783,7 @@ select {
   padding: 0 18px;
   border: 0;
   border-radius: 14px;
-  background: linear-gradient(135deg, #ff7a1a, #f6c44b);
+  background: linear-gradient(135deg, var(--brand-accent-deep), var(--brand-accent));
   color: #111a27;
   font-weight: 700;
   cursor: pointer;
@@ -1358,7 +1358,7 @@ select {
 }
 
 .section-head__link {
-  color: #7eb9ff;
+  color: rgba(30, 178, 255, 0.95);
   font-size: 0.95rem;
   text-decoration: none;
 }
@@ -1688,7 +1688,7 @@ select {
 
 .browse-card p {
   margin: 0 0 8px;
-  color: #7eb9ff;
+  color: rgba(30, 178, 255, 0.95);
   font-size: 0.82rem;
   text-transform: uppercase;
 }
@@ -1835,7 +1835,7 @@ select {
 }
 
 .category-chip--primary {
-  background: linear-gradient(135deg, #1187d9, #1eb2ff);
+  background: linear-gradient(135deg, var(--brand-primary-deep), var(--brand-primary));
   color: #ffffff;
 }
 
