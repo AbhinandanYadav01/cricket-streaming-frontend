@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Gujarat logo">
+  <defs>
+    <linearGradient id="gt-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14213d"/>
+      <stop offset="100%" stop-color="#0b1224"/>
+    </linearGradient>
+  </defs>
+  <path d="M40 8l29 18-11 40H22L11 26z" fill="url(#gt-bg)"/>
+  <path d="M40 13l23 14-8 33H25l-8-33z" fill="none" stroke="#e6c36a" stroke-width="2"/>
+  <text x="40" y="38" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">GT</text>
+  <path d="M26 48h28" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+</svg>

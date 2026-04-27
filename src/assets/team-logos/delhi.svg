@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Delhi logo">
+  <defs>
+    <linearGradient id="dc-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#0f2d6b"/>
+    </linearGradient>
+  </defs>
+  <path d="M40 6l28 10v21c0 17-10 29-28 37C22 66 12 54 12 37V16z" fill="url(#dc-bg)"/>
+  <path d="M40 11l23 8v18c0 14-8 24-23 31-15-7-23-17-23-31V19z" fill="none" stroke="#d9b24c" stroke-width="2"/>
+  <path d="M24 50c3-10 8-16 16-16s13 6 16 16c-4-2-7-3-10-3l-6 5-6-5c-3 0-6 1-10 3z" fill="#ef4444"/>
+  <text x="40" y="31" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">DC</text>
+</svg>
